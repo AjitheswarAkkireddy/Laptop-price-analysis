@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Price Predictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        #predictBtn:disabled {
+            background-color: #a5b4fc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900">💻 Laptop Price Predictor</h1>
+            <p class="text-lg text-gray-600 mt-2">Configure your ideal laptop and get an estimated price!</p>
+        </header>
+
+        <main class="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Laptop Configuration Form -->
+                <div class="space-y-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 border-b pb-3">Laptop Specifications</h2>
+
+                    <!-- Row 1: Company & Type -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="company" class="block text-sm font-medium text-gray-700 mb-1">Company</label>
+                            <select id="company" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                                <option>Apple</option><option>Asus</option><option>Chuwi</option><option>Dell</option><option>Fujitsu</option><option>Google</option><option>HP</option><option>Huawei</option><option>LG</option><option>Lenovo</option><option>MSI</option><option>Mediacom</option><option>Microsoft</option><option>Razer</option><option>Samsung</option><option>Toshiba</option><option>Vero</option><option>Xiaomi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="typeName" class="block text-sm font-medium text-gray-700 mb-1">Type</label>
+                            <select id="typeName" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                                <option>Ultrabook</option><option>Notebook</option><option>Netbook</option><option>Gaming</option><option>2 in 1 Convertible</option><option>Workstation</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2: RAM & Weight -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="ram" class="block text-sm font-medium text-gray-700 mb-1">RAM (in GB)</label>
+                            <select id="ram" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                                <option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="12">12</option><option value="16">16</option><option value="24">24</option><option value="32">32</option><option value="64">64</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="weight" class="block text-sm font-medium text-gray-700 mb-1">Weight (in kg)</label>
+                            <input type="number" id="weight" value="1.5" step="0.1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out">
+                        </div>
+                    </div>
+
+                    <!-- Row 3: OS -->
+                    <div>
+                        <label for="os" class="block text-sm font-medium text-gray-700 mb-1">Operating System</label>
+                        <select id="os" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                            <option>Windows 10</option><option>Mac OS X</option><option>Linux</option><option>No OS</option><option>Windows 7</option><option>Chrome OS</option><option>macOS</option><option>Windows 10 S</option><option>Android</option>
+                        </select>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 pt-4">Display</h3>
+                    <!-- Row 4: Screen properties -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="screen_size" class="block text-sm font-medium text-gray-700 mb-1">Screen Size (inches)</label>
+                            <input type="number" id="screen_size" value="15.6" step="0.1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out">
+                        </div>
+                        <div>
+                            <label for="resolution" class="block text-sm font-medium text-gray-700 mb-1">Screen Resolution</label>
+                            <select id="resolution" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                                <option>1920x1080</option><option>1366x768</option><option>1600x900</option><option>3840x2160</option><option>3200x1800</option><option>2880x1800</option><option>2560x1600</option><option>2560x1440</option><option>2304x1440</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Row 5: Checkboxes -->
+                    <div class="flex items-center space-x-6 pt-2">
+                        <div class="flex items-center">
+                            <input id="touchscreen" type="checkbox" class="h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                            <label for="touchscreen" class="ml-2 block text-sm text-gray-900">Touchscreen</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input id="ips" type="checkbox" class="h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                            <label for="ips" class="ml-2 block text-sm text-gray-900">IPS Panel</label>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 pt-4">Processor & GPU</h3>
+                    <!-- Row 6: CPU -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="cpu" class="block text-sm font-medium text-gray-700 mb-1">CPU Brand</label>
+                            <select id="cpu" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                                <option>Intel Core i5</option><option>Intel Core i7</option><option>Intel Core i3</option><option>Intel Celeron</option><option>Intel Pentium</option><option>AMD</option><option>Intel Atom</option><option>Intel Xeon</option><option>Samsung</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="cpu_speed" class="block text-sm font-medium text-gray-700 mb-1">CPU Speed (GHz)</label>
+                            <input type="number" id="cpu_speed" value="2.5" step="0.1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out">
+                        </div>
+                    </div>
+                    <!-- Row 7: GPU -->
+                     <div>
+                        <label for="gpu" class="block text-sm font-medium text-gray-700 mb-1">GPU Brand</label>
+                        <select id="gpu" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                            <option>Intel</option><option>Nvidia</option><option>AMD</option>
+                        </select>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 pt-4">Storage</h3>
+                    <!-- Row 8: Storage -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="storage_type" class="block text-sm font-medium text-gray-700 mb-1">Primary Storage Type</label>
+                             <select id="storage_type" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                                <option>SSD</option><option>HDD</option><option>Hybrid</option><option>Flash Storage</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="storage_size" class="block text-sm font-medium text-gray-700 mb-1">Storage Size (GB)</label>
+                            <select id="storage_size" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out form-select appearance-none">
+                                <option value="128">128</option><option value="256">256</option><option value="512">512</option><option value="1024">1024 (1TB)</option><option value="2048">2048 (2TB)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prediction Result -->
+                <div class="lg:pl-8 flex flex-col items-center justify-center">
+                    <div class="w-full max-w-md text-center">
+                        <button id="predictBtn" class="w-full bg-indigo-600 text-white font-bold py-4 px-6 rounded-lg shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 transition-transform transform hover:scale-105 duration-300 ease-in-out">
+                            Predict Price
+                        </button>
+                        <div id="result" class="mt-8 p-6 bg-gray-50 rounded-2xl border border-gray-200 hidden">
+                            <h3 class="text-lg font-medium text-gray-600">Estimated Price:</h3>
+                            <p id="price" class="text-5xl font-bold text-indigo-600 my-2">€0.00</p>
+                            <p class="text-xs text-gray-500 mt-4">
+                                This is an estimate based on a machine learning model. The actual price may vary.
+                            </p>
+                        </div>
+                         <div id="error" class="mt-8 p-6 bg-red-100 text-red-700 rounded-2xl border border-red-200 hidden">
+                            <p id="errorMessage"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Visualizations Section -->
+        <section class="mt-12">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-8">Model Performance Visualizations</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Graph 1 -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Actual vs. Predicted Prices (Tuned XGBoost)</h3>
+                    <img src="random forest.png" alt="Scatter plot of actual vs predicted prices for the tuned XGBoost model" class="rounded-lg w-full h-auto">
+                </div>
+                <!-- Graph 2 -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Top 20 Feature Importances (Random Forest)</h3>
+                    <img src="top 20 features .png" alt="Bar chart showing the top 20 most important features for the Random Forest model" class="rounded-lg w-full h-auto">
+                </div>
+                <!-- Graph 3 -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Feature Importances (XGBoost)</h3>
+                    <img src="feature importance.png" alt="Bar chart showing feature importances for the XGBoost model" class="rounded-lg w-full h-auto">
+                </div>
+                <!-- Graph 4 -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Actual vs. Predicted Prices (Scatter)</h3>
+                    <img src="actual vs predicted.png" alt="Scatter plot of actual vs predicted prices" class="rounded-lg w-full h-auto">
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- DATA and MODEL FEATURES ---
+        const fullFeatures = ['Inches', 'Ram', 'Weight', 'ScreenW', 'ScreenH', 'CPU_freq', 'PrimaryStorage', 'SecondaryStorage', 'Company_Apple', 'Company_Asus', 'Company_Chuwi', 'Company_Dell', 'Company_Fujitsu', 'Company_Google', 'Company_HP', 'Company_Huawei', 'Company_LG', 'Company_Lenovo', 'Company_MSI', 'Company_Mediacom', 'Company_Microsoft', 'Company_Razer', 'Company_Samsung', 'Company_Toshiba', 'Company_Vero', 'Company_Xiaomi', 'TypeName_2 in 1 Convertible', 'TypeName_Gaming', 'TypeName_Netbook', 'TypeName_Notebook', 'TypeName_Ultrabook', 'TypeName_Workstation', 'OS_Android', 'OS_Chrome OS', 'OS_Linux', 'OS_Mac OS X', 'OS_No OS', 'OS_Windows 10', 'OS_Windows 10 S', 'OS_Windows 7', 'OS_macOS', 'Screen_Full HD', 'Screen_Quad HD+', 'Screen_Standard', 'Touchscreen_Yes', 'IPSpanel_Yes', 'RetinaDisplay_Yes', 'CPU_company_Intel', 'CPU_company_Samsung', 'CPU_model_A10-Series 9620P', 'CPU_model_A10-Series A10-9620P', 'CPU_model_A12-Series 9700P', 'CPU_model_A12-Series 9720P', 'CPU_model_A4-Series 7210', 'CPU_model_A6-Series 7310', 'CPU_model_A6-Series 9220', 'CPU_model_A6-Series A6-9220', 'CPU_model_A8-Series 7410', 'CPU_model_A9-Series 9410', 'CPU_model_A9-Series 9420', 'CPU_model_A9-Series A9-9420', 'CPU_model_Atom X5-Z8350', 'CPU_model_Atom Z8350', 'CPU_model_Atom x5-Z8300', 'CPU_model_Atom x5-Z8350', 'CPU_model_Atom x5-Z8550', 'CPU_model_Celeron Dual Core 3205U', 'CPU_model_Celeron Dual Core 3855U', 'CPU_model_Celeron Dual Core N3050', 'CPU_model_Celeron Dual Core N3060', 'CPU_model_Celeron Dual Core N3350', 'CPU_model_Celeron Quad Core N3160', 'CPU_model_Celeron Quad Core N3450', 'CPU_model_Celeron Quad Core N3710', 'CPU_model_Core M', 'CPU_model_Core M 6Y30', 'CPU_model_Core M 6Y54', 'CPU_model_Core M 6Y75', 'CPU_model_Core M 7Y30', 'CPU_model_Core M M3-6Y30', 'CPU_model_Core M M7-6Y75', 'CPU_model_Core M m3', 'CPU_model_Core M m3-7Y30', 'CPU_model_Core M m7-6Y75', 'CPU_model_Core i3 6006U', 'CPU_model_Core i3 6100U', 'CPU_model_Core i3 7100U', 'CPU_model_Core i3 7130U', 'CPU_model_Core i5', 'CPU_model_Core i5 6200U', 'CPU_model_Core i5 6260U', 'CPU_model_Core i5 6300HQ', 'CPU_model_Core i5 6300U', 'CPU_model_Core i5 6440HQ', 'CPU_model_Core i5 7200U', 'CPU_model_Core i5 7300HQ', 'CPU_model_Core i5 7300U', 'CPU_model_Core i5 7440HQ', 'CPU_model_Core i5 7500U', 'CPU_model_Core i5 7Y54', 'CPU_model_Core i5 7Y57', 'CPU_model_Core i5 8250U', 'CPU_model_Core i7', 'CPU_model_Core i7 6500U', 'CPU_model_Core i7 6560U', 'CPU_model_Core i7 6600U', 'CPU_model_Core i7 6700HQ', 'CPU_model_Core i7 6820HK', 'CPU_model_Core i7 6820HQ', 'CPU_model_Core i7 6920HQ', 'CPU_model_Core i7 7500U', 'CPU_model_Core i7 7560U', 'CPU_model_Core i7 7600U', 'CPU_model_Core i7 7660U', 'CPU_model_Core i7 7700HQ', 'CPU_model_Core i7 7820HK', 'CPU_model_Core i7 7820HQ', 'CPU_model_Core i7 7Y75', 'CPU_model_Core i7 8550U', 'CPU_model_Core i7 8650U', 'CPU_model_Cortex A72&A53', 'CPU_model_E-Series 6110', 'CPU_model_E-Series 7110', 'CPU_model_E-Series 9000', 'CPU_model_E-Series 9000e', 'CPU_model_E-Series E2-6110', 'CPU_model_E-Series E2-9000', 'CPU_model_E-Series E2-9000e', 'CPU_model_FX 8800P', 'CPU_model_FX 9830P', 'CPU_model_Pentium Dual Core 4405U', 'CPU_model_Pentium Dual Core 4405Y', 'CPU_model_Pentium Dual Core N4200', 'CPU_model_Pentium Quad Core N3700', 'CPU_model_Pentium Quad Core N3710', 'CPU_model_Pentium Quad Core N4200', 'CPU_model_Ryzen 1600', 'CPU_model_Ryzen 1700', 'CPU_model_Xeon E3-1505M V6', 'CPU_model_Xeon E3-1535M v5', 'CPU_model_Xeon E3-1535M v6', 'PrimaryStorageType_HDD', 'PrimaryStorageType_Hybrid', 'PrimaryStorageType_SSD', 'SecondaryStorageType_Hybrid', 'SecondaryStorageType_No', 'SecondaryStorageType_SSD', 'GPU_company_ARM', 'GPU_company_Intel', 'GPU_company_Nvidia', 'GPU_model_FirePro W4190M ', 'GPU_model_FirePro W5130M', 'GPU_model_FirePro W6150M', 'GPU_model_GTX 980 SLI', 'GPU_model_GeForce 150MX', 'GPU_model_GeForce 920', 'GPU_model_GeForce 920M', 'GPU_model_GeForce 920MX', 'GPU_model_GeForce 920MX ', 'GPU_model_GeForce 930M', 'GPU_model_GeForce 930MX', 'GPU_model_GeForce 930MX ', 'GPU_model_GeForce 940M', 'GPU_model_GeForce 940MX', 'GPU_model_GeForce 960M', 'GPU_model_GeForce GT 940MX', 'GPU_model_GeForce GTX 1050', 'GPU_model_GeForce GTX 1050 Ti', 'GPU_model_GeForce GTX 1050M', 'GPU_model_GeForce GTX 1050Ti', 'GPU_model_GeForce GTX 1060', 'GPU_model_GeForce GTX 1070', 'GPU_model_GeForce GTX 1070M', 'GPU_model_GeForce GTX 1080', 'GPU_model_GeForce GTX 930MX', 'GPU_model_GeForce GTX 940M', 'GPU_model_GeForce GTX 940MX', 'GPU_model_GeForce GTX 950M', 'GPU_model_GeForce GTX 960', 'GPU_model_GeForce GTX 960U+039C', 'GPU_model_GeForce GTX 960M', 'GPU_model_GeForce GTX 965M', 'GPU_model_GeForce GTX 970M', 'GPU_model_GeForce GTX 980 SL', 'GPU_model_GeForce GTX 980M', 'GPU_model_GeForce GTX1050 Ti', 'GPU_model_GeForce GTX1060', 'GPU_model_GeForce GTX1080', 'GPU_model_GeForce MX130', 'GPU_model_GeForce MX150', 'GPU_model_Graphics 620', 'GPU_model_HD Graphics', 'GPU_model_HD Graphics 400', 'GPU_model_HD Graphics 405', 'GPU_model_HD Graphics 500', 'GPU_model_HD Graphics 505', 'GPU_model_HD Graphics 510', 'GPU_model_HD Graphics 515', 'GPU_model_HD Graphics 520', 'GPU_model_HD Graphics 530', 'GPU_model_HD Graphics 5300', 'GPU_model_HD Graphics 540', 'GPU_model_HD Graphics 6000', 'GPU_model_HD Graphics 615', 'GPU_model_HD Graphics 620', 'GPU_model_HD Graphics 620 ', 'GPU_model_HD Graphics 630', 'GPU_model_Iris Graphics 540', 'GPU_model_Iris Graphics 550', 'GPU_model_Iris Plus Graphics 640', 'GPU_model_Iris Plus Graphics 650', 'GPU_model_Iris Pro Graphics', 'GPU_model_Mali T860 MP4', 'GPU_model_Quadro 3000M', 'GPU_model_Quadro M1000M', 'GPU_model_Quadro M1200', 'GPU_model_Quadro M2000M', 'GPU_model_Quadro M2200', 'GPU_model_Quadro M2200M', 'GPU_model_Quadro M3000M', 'GPU_model_Quadro M500M', 'GPU_model_Quadro M520M', 'GPU_model_Quadro M620', 'GPU_model_Quadro M620M', 'GPU_model_R17M-M1-70', 'GPU_model_R4 Graphics', 'GPU_model_Radeon 520', 'GPU_model_Radeon 530', 'GPU_model_Radeon 540', 'GPU_model_Radeon Pro 455', 'GPU_model_Radeon Pro 555', 'GPU_model_Radeon Pro 560', 'GPU_model_Radeon R2', 'GPU_model_Radeon R2 Graphics', 'GPU_model_Radeon R3', 'GPU_model_Radeon R4', 'GPU_model_Radeon R4 Graphics', 'GPU_model_Radeon R5', 'GPU_model_Radeon R5 430', 'GPU_model_Radeon R5 520', 'GPU_model_Radeon R5 M315', 'GPU_model_Radeon R5 M330', 'GPU_model_Radeon R5 M420', 'GPU_model_Radeon R5 M420X', 'GPU_model_Radeon R5 M430', 'GPU_model_Radeon R7', 'GPU_model_Radeon R7 Graphics', 'GPU_model_Radeon R7 M360', 'GPU_model_Radeon R7 M365X', 'GPU_model_Radeon R7 M440', 'GPU_model_Radeon R7 M445', 'GPU_model_Radeon R7 M460', 'GPU_model_Radeon R7 M465', 'GPU_model_Radeon R9 M385', 'GPU_model_Radeon RX 540', 'GPU_model_Radeon RX 550', 'GPU_model_Radeon RX 560', 'GPU_model_Radeon RX 580', 'GPU_model_UHD Graphics 620', 'RAM_CPU', 'Weight_per_Inch', 'Total_Pixels', 'Storage_Ratio', 'Premium_Display', 'Inches_TotalPixels'];
+
+        // --- DOM ELEMENTS ---
+        const predictBtn = document.getElementById('predictBtn');
+        const resultDiv = document.getElementById('result');
+        const priceEl = document.getElementById('price');
+        const errorDiv = document.getElementById('error');
+        const errorMessageEl = document.getElementById('errorMessage');
+
+        // --- EVENT LISTENER ---
+        predictBtn.addEventListener('click', async () => {
+            // Reset UI
+            predictBtn.disabled = true;
+            predictBtn.textContent = 'Predicting...';
+            resultDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+
+            // 1. Create a base feature object with all values as 0
+            const features = {};
+            fullFeatures.forEach(f => features[f] = 0);
+
+            // 2. Get all user inputs from the form
+            const company = document.getElementById('company').value;
+            const typeName = document.getElementById('typeName').value;
+            const ram = parseInt(document.getElementById('ram').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const os = document.getElementById('os').value;
+            const screenSize = parseFloat(document.getElementById('screen_size').value);
+            const resolution = document.getElementById('resolution').value;
+            const touchscreen = document.getElementById('touchscreen').checked;
+            const ips = document.getElementById('ips').checked;
+            const cpuBrand = document.getElementById('cpu').value;
+            const cpuSpeed = parseFloat(document.getElementById('cpu_speed').value);
+            const gpuBrand = document.getElementById('gpu').value;
+            const storageType = document.getElementById('storage_type').value;
+            const storageSize = parseInt(document.getElementById('storage_size').value);
+
+            // 3. Populate the feature object based on inputs (One-Hot Encoding)
+            features[`Company_${company}`] = 1;
+            features[`TypeName_${typeName}`] = 1;
+            features[`OS_${os}`] = 1;
+
+            if (cpuBrand.includes('Intel')) features['CPU_company_Intel'] = 1;
+            if (cpuBrand.includes('AMD')) features['CPU_company_AMD'] = 1; // Corrected from model name
+            if (cpuBrand.includes('Samsung')) features['CPU_company_Samsung'] = 1;
+
+            if (gpuBrand.includes('Intel')) features['GPU_company_Intel'] = 1;
+            if (gpuBrand.includes('Nvidia')) features['GPU_company_Nvidia'] = 1;
+            if (gpuBrand.includes('AMD')) features['GPU_company_AMD'] = 1; // Corrected to company
+
+            if (storageType === 'SSD') features['PrimaryStorageType_SSD'] = 1;
+            if (storageType === 'HDD') features['PrimaryStorageType_HDD'] = 1;
+            if (storageType === 'Hybrid') features['PrimaryStorageType_Hybrid'] = 1;
+
+            // 4. Populate numerical and boolean features
+            features['Ram'] = ram;
+            features['Weight'] = weight;
+            features['Inches'] = screenSize;
+            features['CPU_freq'] = cpuSpeed;
+            features['PrimaryStorage'] = storageSize;
+            
+            const [width, height] = resolution.split('x').map(Number);
+            features['ScreenW'] = width;
+            features['ScreenH'] = height;
+            
+            if (touchscreen) features['Touchscreen_Yes'] = 1;
+            if (ips) features['IPSpanel_Yes'] = 1;
+            
+            // 5. Populate derived features
+            features['Total_Pixels'] = width * height;
+            features['RAM_CPU'] = ram * cpuSpeed;
+            features['Weight_per_Inch'] = weight / screenSize;
+
+            // --- API CALL ---
+            try {
+                // Send the feature data to the Flask backend
+                const response = await fetch('http://127.0.0.1:5000/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(features),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                // 6. Display the result from the model
+                priceEl.textContent = `€${result.predicted_price.toFixed(2)}`;
+                resultDiv.classList.remove('hidden');
+
+            } catch (error) {
+                // 7. Display any errors
+                errorMessageEl.textContent = `Error: Could not connect to the prediction server. Make sure the Flask app is running. Details: ${error.message}`;
+                errorDiv.classList.remove('hidden');
+                console.error("Prediction error:", error);
+            } finally {
+                // Re-enable the button
+                predictBtn.disabled = false;
+                predictBtn.textContent = 'Predict Price';
+            }
+        });
+    </script>
+</body>
+</html>
